@@ -1,0 +1,80 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Payments | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="payments-page">
+
+    <div class="payments-heading">
+        <span>TENANT PANEL</span>
+        <h1>My Payments</h1>
+        <p>View your rental payment details and payment history.</p>
+    </div>
+
+    {% if payments %}
+
+        <div class="payments-list">
+
+            {% for payment in payments %}
+
+            <div class="payment-card">
+
+                <div class="payment-card-top">
+
+                    <div class="payment-icon">💳</div>
+
+                    <div class="payment-status
+                        {% if payment['payment_status'] == 'Paid' %}
+                            payment-paid
+                        {% else %}
+                            payment-pending
+                        {% endif %}">
+
+                        {{ payment['payment_status'] }}
+
+                    </div>
+
+                </div>
+
+                <h2>{{ payment['title'] }}</h2>
+
+                <div class="payment-details">
+
+                    <div>
+                        <span>Room Location</span>
+                        <p>📍 {{ payment['location'] }}</p>
+                    </div>
+
+                    <div>
+                        <span>Payment Date</span>
+                        <p>{{ payment['payment_date'] }}</p>
+                    </div>
+
+                </div>
+
+                <div class="payment-amount">
+                    <span>Rent Amount</span>
+                    <strong>₹{{ payment['amount'] }}</strong>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="payment-empty">
+            <div>💳</div>
+            <h3>No Payment Records Yet</h3>
+            <p>Your rental payment records will appear here once your landlord creates a payment.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

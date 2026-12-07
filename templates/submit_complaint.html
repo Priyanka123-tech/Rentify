@@ -1,0 +1,61 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Submit Complaint | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="complaint-page">
+
+    <div class="complaint-heading">
+        <span>TENANT PANEL</span>
+        <h1>Submit a Complaint</h1>
+        <p>Facing an issue with your room? Let your landlord know.</p>
+    </div>
+
+    <div class="complaint-form-card">
+
+        <div class="complaint-form-icon">📝</div>
+
+        <h2>Complaint Details</h2>
+        <p class="complaint-subtitle">Please provide the details of your issue.</p>
+
+        <form method="POST">
+
+            <div class="complaint-form-group">
+                <label for="room_id">Select Room</label>
+
+                <select name="room_id" id="room_id" required>
+                    <option value="">Select your room</option>
+
+                    {% for room in rooms %}
+                    <option value="{{ room['id'] }}">
+                        {{ room['title'] }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="complaint-form-group">
+                <label for="complaint_text">Complaint Details</label>
+
+                <textarea
+                    name="complaint_text"
+                    id="complaint_text"
+                    rows="6"
+                    placeholder="Describe your complaint in detail..."
+                    required></textarea>
+            </div>
+
+            <button type="submit" class="complaint-submit-btn">
+                Submit Complaint →
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

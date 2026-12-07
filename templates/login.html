@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">🔑</div>
+
+        <span class="auth-tag">WELCOME TO RENTIFY</span>
+
+        <h1>Welcome Back!</h1>
+
+        <p class="auth-subtitle">
+            Login to your account and continue your rental journey.
+        </p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="auth-form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
+            </div>
+
+            <button type="submit" class="auth-submit-btn">
+                Login to Account →
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register Now</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

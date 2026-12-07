@@ -1,0 +1,184 @@
+
+{% extends 'base.html' %}
+
+{% block title %}RENTIFY | Smart Rental Management{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">WELCOME TO RENTIFY</span>
+
+        <h1>
+            Find Your Perfect
+            <span>Place To Call Home.</span>
+        </h1>
+
+        <p>
+            Discover comfortable rooms, affordable rentals
+            and your next home with RENTIFY.
+            Renting made simple and stress-free.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/rooms" class="primary-btn">Explore Rooms</a>
+            <a href="/register" class="secondary-btn">List Your Property</a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <h3>Easy</h3>
+                <p>Room Search</p>
+            </div>
+
+            <div>
+                <h3>Simple</h3>
+                <p>Booking Process</p>
+            </div>
+
+            <div>
+                <h3>Smart</h3>
+                <p>Rental Management</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000"
+            alt="Beautiful modern living room">
+    </div>
+
+</section>
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+
+    <div class="search-heading">
+        <h2>Find a Room That Fits You</h2>
+        <p>Start your search for a comfortable place.</p>
+    </div>
+
+    <form action="/rooms" method="GET" class="search-box">
+
+        <div class="search-field">
+            <label>Location</label>
+            <input type="text" name="location"
+                   placeholder="Enter your location">
+        </div>
+
+        <div class="search-field">
+            <label>Room Type</label>
+            <select name="room_type">
+                <option value="">Any Room</option>
+                <option value="Single">Single Room</option>
+                <option value="Shared">Shared Room</option>
+                <option value="Flat">Flat</option>
+            </select>
+        </div>
+
+        <button type="submit">Search Rooms</button>
+
+    </form>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="features">
+
+    <div class="section-heading">
+        <span>WHY RENTIFY?</span>
+        <h2>Everything You Need in One Place</h2>
+        <p>Making your rental journey easier and smarter.</p>
+    </div>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div class="feature-icon">🏠</div>
+            <h3>Find Your Room</h3>
+            <p>Explore different rooms and find a place that suits your needs.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔑</div>
+            <h3>Easy Management</h3>
+            <p>Manage your rental properties and tenant details easily.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Track Your Rent</h3>
+            <p>Keep your rental payments organized in one place.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+
+    <div class="section-heading">
+        <span>HOW IT WORKS</span>
+        <h2>Find Your Home in 3 Easy Steps</h2>
+    </div>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+            <h2>01</h2>
+            <h3>Explore Rooms</h3>
+            <p>Browse available rooms and properties.</p>
+        </div>
+
+        <div class="step-card">
+            <h2>02</h2>
+            <h3>Choose Your Space</h3>
+            <p>Select a room that matches your requirements.</p>
+        </div>
+
+        <div class="step-card">
+            <h2>03</h2>
+            <h3>Get Started</h3>
+            <p>Connect and begin your rental journey.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+
+    <h2>Ready to Find Your Next Home?</h2>
+    <p>Your perfect space might be just one click away.</p>
+
+    <a href="/rooms">Explore Rooms Now →</a>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+
+    <h2>RENTIFY</h2>
+    <p>Making rental living simple and comfortable.</p>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/rooms">Rooms</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 RENTIFY. All Rights Reserved.
+    </p>
+
+</footer>
+
+{% endblock %}

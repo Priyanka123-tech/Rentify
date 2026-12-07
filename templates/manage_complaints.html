@@ -1,0 +1,117 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Manage Complaints | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="manage-complaints-page">
+
+    <div class="manage-complaints-heading">
+        <span>LANDLORD PANEL</span>
+        <h1>Manage Tenant Complaints</h1>
+        <p>Review tenant issues and update their complaint status.</p>
+    </div>
+
+    {% if complaints %}
+
+    <div class="complaints-table-card">
+
+        <div class="complaints-table-header">
+            <h2>Tenant Complaints</h2>
+            <span>Total: {{ complaints|length }}</span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="manage-complaints-table">
+
+                <thead>
+                    <tr>
+                        <th>Room</th>
+                        <th>Tenant</th>
+                        <th>Location</th>
+                        <th>Complaint</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for complaint in complaints %}
+
+                    <tr>
+                        <td>{{ complaint['title'] }}</td>
+
+                        <td>{{ complaint['tenant_name'] }}</td>
+
+                        <td>{{ complaint['location'] }}</td>
+
+                        <td class="complaint-text-cell">
+                            {{ complaint['complaint_text'] }}
+                        </td>
+
+                        <td>{{ complaint['complaint_date'] }}</td>
+
+                        <td>
+                            {% if complaint['status'] == 'Resolved' %}
+                                <span class="complaint-status complaint-resolved">
+                                    Resolved
+                                </span>
+                            {% else %}
+                                <span class="complaint-status complaint-pending">
+                                    Pending
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if complaint['status'] == 'Pending' %}
+
+                            <form method="POST"
+                                  action="{{ url_for('update_complaint', complaint_id=complaint['id']) }}">
+
+                                <button type="submit" class="resolve-complaint-btn">
+                                    ✓ Mark as Resolved
+                                </button>
+
+                            </form>
+
+                            {% else %}
+
+                                <span class="completed-text">✓ Completed</span>
+
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="complaint-empty">
+        <div>🛠️</div>
+        <h3>No Complaints Available</h3>
+        <p>Tenant complaints will appear here when they submit a complaint.</p>
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-dashboard-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

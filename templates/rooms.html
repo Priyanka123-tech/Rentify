@@ -1,0 +1,79 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Explore Rooms | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="rooms-page">
+
+    <div class="rooms-heading">
+        <span>EXPLORE RENTIFY</span>
+        <h1>Find Your Perfect Room</h1>
+        <p>Discover comfortable and affordable places to stay.</p>
+    </div>
+
+    {% if rooms %}
+
+    <div class="rooms-grid">
+
+        {% for room in rooms %}
+
+        <div class="room-card">
+
+            <div class="room-image">
+                <span class="room-image-icon">🏠</span>
+                <span class="available-badge">Available</span>
+            </div>
+
+            <div class="room-info">
+
+                <h3>{{ room['title'] }}</h3>
+
+                <p class="room-location">
+                    📍 {{ room['location'] }}
+                </p>
+
+                <p class="room-description">
+                    {{ room['description'] or 'No description available.' }}
+                </p>
+
+                <div class="room-footer">
+
+                    <div class="room-price">
+                        <strong>₹{{ "%.0f"|format(room['rent']) }}</strong>
+                        <small>/ month</small>
+                    </div>
+
+                    <span class="landlord-name">
+                        By {{ room['landlord_name'] }}
+                    </span>
+
+                </div>
+
+                <a href="{{ url_for('room_details', room_id=room['id']) }}"
+                   class="view-room-btn">
+                    View Details →
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-rooms">
+        <div>🏠</div>
+        <h2>No Rooms Available</h2>
+        <p>Currently there are no available rooms. Please check again later.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

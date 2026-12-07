@@ -1,0 +1,99 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Rooms | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="my-rooms-page">
+
+    <div class="my-rooms-heading">
+        <span>LANDLORD PANEL</span>
+        <h1>My Rooms</h1>
+        <p>Manage your added rooms and properties from one place.</p>
+    </div>
+
+    {% if rooms %}
+
+    <div class="my-rooms-grid">
+
+        {% for room in rooms %}
+
+        <div class="my-room-card">
+
+            <div class="my-room-top">
+                <div class="my-room-icon">🏠</div>
+
+                {% if room['status'] == 'Available' %}
+                    <span class="room-status-badge room-available">
+                        Available
+                    </span>
+                {% else %}
+                    <span class="room-status-badge room-booked">
+                        {{ room['status'] }}
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="my-room-info">
+
+                <h2>{{ room['title'] }}</h2>
+
+                <p class="my-room-location">
+                    📍 {{ room['location'] }}
+                </p>
+
+                <div class="my-room-rent">
+                    <span>Monthly Rent</span>
+                    <strong>₹{{ room['rent'] }}</strong>
+                </div>
+
+                <div class="my-room-description">
+                    <span>Room Description</span>
+                    <p>{{ room['description'] }}</p>
+                </div>
+
+            </div>
+
+            <div class="my-room-actions">
+
+                <a href="{{ url_for('edit_room', room_id=room['id']) }}"
+                   class="edit-room-btn">
+                    ✏️ Edit Room
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('delete_room', room_id=room['id']) }}"
+                      onsubmit="return confirm('Are you sure you want to delete this room?');">
+
+                    <button type="submit" class="delete-room-btn">
+                        🗑️ Delete Room
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="my-rooms-empty">
+        <div>🏠</div>
+        <h3>No Rooms Added Yet</h3>
+        <p>You have not added any rooms. Start by listing your first property.</p>
+
+        <a href="{{ url_for('add_room') }}" class="add-first-room-btn">
+            + Add Your First Room
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

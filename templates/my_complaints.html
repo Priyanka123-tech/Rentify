@@ -1,0 +1,71 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Complaints | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="complaint-page">
+
+    <div class="complaint-heading">
+        <span>TENANT PANEL</span>
+        <h1>My Complaints</h1>
+        <p>Track your submitted complaints and their current status.</p>
+    </div>
+
+    {% if complaints %}
+
+        <div class="my-complaints-list">
+
+            {% for complaint in complaints %}
+
+            <div class="my-complaint-card">
+
+                <div class="my-complaint-top">
+
+                    <div>
+                        <span class="complaint-label">ROOM DETAILS</span>
+                        <h2>{{ complaint['title'] }}</h2>
+                        <p>📍 {{ complaint['location'] }}</p>
+                    </div>
+
+                    <span class="complaint-status
+                        {% if complaint['status'] == 'Resolved' %}
+                            complaint-resolved
+                        {% else %}
+                            complaint-pending
+                        {% endif %}">
+                        {{ complaint['status'] }}
+                    </span>
+
+                </div>
+
+                <div class="complaint-message">
+                    <span>Your Complaint</span>
+                    <p>{{ complaint['complaint_text'] }}</p>
+                </div>
+
+                <div class="complaint-date">
+                    <span>Submitted On</span>
+                    <strong>{{ complaint['complaint_date'] }}</strong>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="complaint-empty">
+            <div>📝</div>
+            <h3>No Complaints Yet</h3>
+            <p>You have not submitted any complaints. Your submitted complaints will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

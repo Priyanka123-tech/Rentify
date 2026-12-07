@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="rf-dashboard">
+
+    <div class="rf-welcome">
+        <div>
+            <span class="rf-tag">RENTIFY DASHBOARD</span>
+            <h1>Welcome back, {{ session['user_name'] }}!</h1>
+
+            {% if session['user_role'] == 'landlord' %}
+                <p>Manage your properties and keep track of your rooms.</p>
+            {% else %}
+                <p>Find your perfect room and manage your rental journey.</p>
+            {% endif %}
+        </div>
+
+        <div class="rf-avatar">
+            {{ session['user_name'][0]|upper }}
+        </div>
+    </div>
+
+    {% if session['user_role'] == 'landlord' %}
+
+    <h2 class="rf-section-title">Landlord Dashboard</h2>
+
+    <div class="rf-card-grid">
+
+        <div class="rf-card">
+            <div class="rf-icon">🏠</div>
+            <h3>My Properties</h3>
+            <p>Add and manage your rental properties.</p>
+
+            <a href="{{ url_for('add_room') }}" class="rf-btn">
+                Add New Room
+            </a>
+
+            <a href="{{ url_for('my_rooms') }}" class="rf-btn">
+                View My Rooms
+            </a>
+        </div>
+
+        <div class="rf-card">
+            <div class="rf-icon">📋</div>
+            <h3>Booking Requests</h3>
+            <p>Accept or reject tenant booking requests.</p>
+
+            <a href="{{ url_for('booking_requests') }}" class="rf-btn">
+                View Booking Requests
+            </a>
+        </div>
+
+        <div class="rf-card">
+            <div class="rf-icon">💰</div>
+            <h3>Payments</h3>
+            <p>Manage and track rental payments.</p>
+
+            <a href="{{ url_for('manage_payments') }}" class="rf-btn">
+                Manage Payments
+            </a>
+        </div>
+
+        <div class="rf-card">
+            <div class="rf-icon">🛠️</div>
+            <h3>Manage Complaints</h3>
+            <p>View and resolve tenant complaints.</p>
+
+            <a href="{{ url_for('manage_complaints') }}" class="rf-btn">
+                View Complaints
+            </a>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <h2 class="rf-section-title">Tenant Dashboard</h2>
+
+    <div class="rf-card-grid">
+
+        <div class="rf-card">
+            <div class="rf-icon">🔍</div>
+            <h3>Find Rooms</h3>
+            <p>Explore available rooms and properties.</p>
+
+            <a href="{{ url_for('rooms') }}" class="rf-btn">
+                Explore Rooms
+            </a>
+        </div>
+
+        <div class="rf-card">
+            <div class="rf-icon">📅</div>
+            <h3>My Bookings</h3>
+            <p>View and manage your room bookings.</p>
+
+            <a href="{{ url_for('my_bookings') }}" class="rf-btn">
+                View My Bookings
+            </a>
+        </div>
+
+        <div class="rf-card">
+            <div class="rf-icon">📝</div>
+            <h3>Submit Complaint</h3>
+            <p>Report room-related issues.</p>
+
+            <a href="{{ url_for('submit_complaint') }}" class="rf-btn">
+                Submit Complaint
+            </a>
+        </div>
+
+        <div class="rf-card">
+            <div class="rf-icon">📋</div>
+            <h3>My Complaints</h3>
+            <p>View your submitted complaints and status.</p>
+
+            <a href="{{ url_for('my_complaints') }}" class="rf-btn">
+                View My Complaints
+            </a>
+        </div>
+
+        <div class="rf-card">
+            <div class="rf-icon">💰</div>
+            <h3>My Payments</h3>
+            <p>View your rental payment records.</p>
+
+            <a href="{{ url_for('my_payments') }}" class="rf-btn">
+                View My Payments
+            </a>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="rf-bottom">
+        <div>
+            <h3>Need to leave?</h3>
+            <p>You can safely logout from your account.</p>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="rf-logout">
+            Logout →
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

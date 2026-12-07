@@ -1,0 +1,104 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Manage Payments | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="payments-page">
+
+    <div class="payments-heading">
+        <span>LANDLORD PANEL</span>
+        <h1>Manage Payments</h1>
+        <p>View and track tenant rental payment records.</p>
+    </div>
+
+    {% if payments %}
+
+        <div class="payments-list">
+
+            {% for payment in payments %}
+
+            <div class="payment-card">
+
+                <div class="payment-card-top">
+
+                    <div class="payment-icon">💰</div>
+
+                    <div class="payment-status
+                        {% if payment['payment_status'] == 'Paid' %}
+                            payment-paid
+                        {% else %}
+                            payment-pending
+                        {% endif %}">
+
+                        {{ payment['payment_status'] }}
+
+                    </div>
+
+                </div>
+
+                <h2>{{ payment['title'] }}</h2>
+
+                <div class="payment-amount">
+                    <span>Rent Amount</span>
+                    <strong>₹{{ payment['amount'] }}</strong>
+                </div>
+
+                <div class="payment-details">
+
+                    <div>
+                        <span>Tenant Name</span>
+                        <p>{{ payment['tenant_name'] }}</p>
+                    </div>
+
+                    <div>
+                        <span>Location</span>
+                        <p>{{ payment['location'] }}</p>
+                    </div>
+
+                    <div>
+                        <span>Payment Date</span>
+                        <p>{{ payment['payment_date'] }}</p>
+                    </div>
+
+                </div>
+
+                {% if payment['payment_status'] != 'Paid' %}
+
+                    <form action="{{ url_for('update_payment', payment_id=payment['id']) }}"
+                          method="POST">
+
+                        <button type="submit" class="submit-btn">
+                            Mark as Paid
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <div class="payment-paid-message">
+                        ✓ Payment Completed Successfully
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="payment-empty">
+            <div>💰</div>
+            <h3>No Payment Records Yet</h3>
+            <p>Payment records will appear here after you create a payment for an accepted booking.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

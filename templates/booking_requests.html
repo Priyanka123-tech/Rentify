@@ -1,0 +1,128 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Booking Requests | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="booking-page">
+
+    <div class="booking-heading">
+        <span>LANDLORD PANEL</span>
+        <h1>Booking Requests</h1>
+        <p>Manage tenant requests and keep track of your room bookings.</p>
+    </div>
+
+    {% if bookings %}
+
+        <div class="booking-list">
+
+            {% for booking in bookings %}
+
+            <div class="booking-card">
+
+                <div class="booking-card-header">
+                    <div>
+                        <span class="booking-label">ROOM DETAILS</span>
+                        <h2>{{ booking['title'] }}</h2>
+                        <p>📍 {{ booking['location'] }}</p>
+                    </div>
+
+                    <div class="booking-status
+                        {% if booking['status'] == 'Accepted' %}
+                            status-accepted
+                        {% elif booking['status'] == 'Rejected' %}
+                            status-rejected
+                        {% else %}
+                            status-pending
+                        {% endif %}">
+                        {{ booking['status'] }}
+                    </div>
+                </div>
+
+                <div class="booking-rent">
+                    <span>Monthly Rent</span>
+                    <strong>₹{{ booking['rent'] }}</strong>
+                </div>
+
+                <div class="booking-tenant">
+
+                    <h3>Tenant Details</h3>
+
+                    <div class="tenant-details-grid">
+                        <div>
+                            <span>Tenant Name</span>
+                            <p>{{ booking['tenant_name'] }}</p>
+                        </div>
+
+                        <div>
+                            <span>Phone Number</span>
+                            <p>{{ booking['tenant_phone'] or 'Not provided' }}</p>
+                        </div>
+
+                        <div>
+                            <span>Booking Date</span>
+                            <p>{{ booking['booking_date'] }}</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="booking-actions">
+
+                    {% if booking['status'] == 'Pending' %}
+
+                    <form method="POST"
+                          action="{{ url_for('update_booking', booking_id=booking['id'], action='accept') }}">
+
+                        <button type="submit" class="booking-accept-btn">
+                            ✓ Accept Request
+                        </button>
+
+                    </form>
+
+                    <form method="POST"
+                          action="{{ url_for('update_booking', booking_id=booking['id'], action='reject') }}">
+
+                        <button type="submit" class="booking-reject-btn">
+                            ✕ Reject Request
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                    {% if booking['status'] == 'Accepted' %}
+
+                    <form method="POST"
+                          action="{{ url_for('create_payment', booking_id=booking['id']) }}">
+
+                        <button type="submit" class="booking-payment-btn">
+                            ₹ Create Payment
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="booking-empty">
+            <div>📋</div>
+            <h3>No Booking Requests Yet</h3>
+            <p>When tenants request your rooms, their booking details will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

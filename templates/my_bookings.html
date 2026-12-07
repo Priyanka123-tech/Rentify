@@ -1,0 +1,90 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Bookings | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="my-bookings-page">
+
+    <div class="my-bookings-heading">
+        <span>TENANT PANEL</span>
+        <h1>My Bookings</h1>
+        <p>View your room booking requests and track their status.</p>
+    </div>
+
+    {% if bookings %}
+
+    <div class="my-bookings-list">
+
+        {% for booking in bookings %}
+
+        <div class="my-booking-card">
+
+            <div class="my-booking-top">
+
+                <div class="my-booking-icon">🏠</div>
+
+                {% if booking['status'] == 'Accepted' %}
+                    <span class="my-booking-status booking-accepted">
+                        Accepted
+                    </span>
+                {% elif booking['status'] == 'Rejected' %}
+                    <span class="my-booking-status booking-rejected">
+                        Rejected
+                    </span>
+                {% else %}
+                    <span class="my-booking-status booking-pending">
+                        Pending
+                    </span>
+                {% endif %}
+
+            </div>
+
+            <div class="my-booking-info">
+
+                <h2>{{ booking['title'] }}</h2>
+
+                <p class="my-booking-location">
+                    📍 {{ booking['location'] }}
+                </p>
+
+                <div class="my-booking-details">
+
+                    <div>
+                        <span>Monthly Rent</span>
+                        <strong>₹{{ booking['rent'] }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Booking Date</span>
+                        <strong>{{ booking['booking_date'] }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="my-bookings-empty">
+        <div>📅</div>
+        <h3>No Bookings Yet</h3>
+        <p>You have not booked any rooms yet. Explore available rooms to get started.</p>
+
+        <a href="{{ url_for('rooms') }}" class="explore-bookings-btn">
+            Explore Rooms →
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

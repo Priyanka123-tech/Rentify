@@ -1,0 +1,86 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ room['title'] }} | RENTIFY{% endblock %}
+
+{% block content %}
+
+<div class="room-details-container">
+
+    <div class="details-header">
+        <span>RENTIFY / ROOM DETAILS</span>
+        <h1>{{ room['title'] }}</h1>
+        <p>📍 {{ room['location'] }}</p>
+    </div>
+
+    <div class="details-card">
+
+        <div class="details-image">
+            <span>🏠</span>
+            <p>Your Next Home Awaits</p>
+        </div>
+
+        <div class="details-info">
+
+            <span class="details-label">PROPERTY INFORMATION</span>
+
+            <h2>{{ room['title'] }}</h2>
+
+            <h3>₹{{ "%.0f"|format(room['rent']) }} <small>/ month</small></h3>
+
+            <hr>
+
+            <h4>About This Room</h4>
+
+            <p>
+                {{ room['description'] or 'No description available.' }}
+            </p>
+
+            <hr>
+
+            <h4>Property Owner</h4>
+
+            <p>👤 {{ room['landlord_name'] }}</p>
+
+            <p>📞 {{ room['landlord_phone'] or 'Not provided' }}</p>
+
+            <div class="room-booking-section">
+
+                {% if session.get('user_role') == 'tenant' %}
+
+                <form action="{{ url_for('book_room', room_id=room['id']) }}"
+                      method="POST">
+
+                    <button type="submit" class="book-room-btn">
+                        Book This Room →
+                    </button>
+
+                </form>
+
+                {% elif not session.get('user_id') %}
+
+                <a href="{{ url_for('login') }}" class="book-room-btn">
+                    Login to Book →
+                </a>
+
+                {% else %}
+
+                <p class="booking-notice">
+                    Only tenants can book rooms.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+            <a href="{{ url_for('rooms') }}" class="back-rooms-link">
+                ← Back to All Rooms
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
